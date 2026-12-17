@@ -81,7 +81,7 @@ Languages: English and Russian interface (follows the Telegram language until sw
 are translated in `data/questions/bareboat-skipper.ru.json` (terms: [docs/glossary-ru.md](docs/glossary-ru.md)); see
 [docs/question-bank.md](docs/question-bank.md#translations).
 
-It is live at https://sailingschool.rycrentals.com and connected to [@iyt_test_bot](https://t.me/iyt_test_bot): the bot's
+It is live at https://sailingcertification.rycrentals.com and connected to [@iyt_test_bot](https://t.me/iyt_test_bot): the bot's
 menu button opens the app, and the bot itself runs as a webhook on the same Vercel project (`api/telegram.mjs`).
 To set it up again from scratch:
 
@@ -118,7 +118,7 @@ streak reminder, cross-device sync with the website, theory notes, the share ima
 
 Search engines and most AI crawlers read a page without running its JavaScript, so next to the app the build writes
 the site as plain pages (`miniapp/pages.mjs`, styled by `miniapp/site.css` over the app's own CSS), at
-https://sailingschool.rycrentals.com (`SITE` in `miniapp/site.mjs`):
+https://sailingcertification.rycrentals.com (`SITE` in `miniapp/site.mjs`):
 
 | Address | Page |
 |---|---|
@@ -142,7 +142,7 @@ After a production deploy:
 - `npm run seo:ping` tells Bing and Yandex (IndexNow) which pages are new, changed or gone since the last ping (the
   live `pages.json` against `miniapp/.indexnow-sent.json`, which is not in git); `-- --dry` lists them, `-- --all`
   sends every page, `-- --check` only checks the key file is live.
-- Once, by hand (each needs your account): add `sailingschool.rycrentals.com` in [Google Search Console](https://search.google.com/search-console),
+- Once, by hand (each needs your account): add `sailingcertification.rycrentals.com` in [Google Search Console](https://search.google.com/search-console),
   verify it with the DNS TXT record it gives (on the `rycrentals.com` zone), and submit `sitemap.xml`; then
   [Bing Webmaster Tools](https://www.bing.com/webmasters) → Import from Google Search Console; then
   [Yandex Webmaster](https://webmaster.yandex.com) → add the site, verify (DNS or meta tag), add the sitemap.
@@ -151,11 +151,11 @@ After a production deploy:
 
 `api/mcp.mjs` gives the question banks and the theory articles to AI assistants (Claude, ChatGPT and anything else
 that speaks the [Model Context Protocol](https://modelcontextprotocol.io)): a student adds
-`https://sailingschool.rycrentals.com/api/mcp` as a remote MCP server (a custom connector) and practises in their own
+`https://sailingcertification.rycrentals.com/api/mcp` as a remote MCP server (a custom connector) and practises in their own
 assistant. It is public and read-only: no sign-in, nothing is saved, and it returns only what the app already serves.
-How to connect it is on https://sailingschool.rycrentals.com/mcp (`mcpBody` in `miniapp/pages.mjs`, with the tool list: add a
+How to connect it is on https://sailingcertification.rycrentals.com/mcp (`mcpBody` in `miniapp/pages.mjs`, with the tool list: add a
 row there when a tool is added), which the app's home links to from a card above the feedback card.
-What the site, the app, the bot and the server keep about people is on https://sailingschool.rycrentals.com/privacy (the
+What the site, the app, the bot and the server keep about people is on https://sailingcertification.rycrentals.com/privacy (the
 strings in `miniapp/pages.mjs`, `privBody`): change it there when any of them starts keeping something new.
 
 | Tool | What it gives |
@@ -181,7 +181,7 @@ reads the banks, the articles and `figures.js` bundled with it (`vercel.json` �
 articles in front of the assistants. Try it against a deployment:
 
 ```
-curl -s https://sailingschool.rycrentals.com/api/mcp -H 'content-type: application/json' \
+curl -s https://sailingcertification.rycrentals.com/api/mcp -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_questions","arguments":{"level":"bareboat-skipper","count":1}}}'
 ```
 

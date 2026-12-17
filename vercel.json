@@ -19,7 +19,8 @@
   ],
   "redirects": [
     { "source": "/regatta", "destination": "https://www.sailupdown.com/", "permanent": true },
-    { "source": "/:path((?!api/).*)", "has": [{ "type": "host", "value": "iyt.rycrentals.com" }], "destination": "https://sailingschool.rycrentals.com/:path", "permanent": true }
+    { "source": "/:path((?!api/).*)", "has": [{ "type": "host", "value": "iyt.rycrentals.com" }], "destination": "https://sailingcertification.rycrentals.com/:path", "permanent": true },
+    { "source": "/:path((?!api/).*)", "has": [{ "type": "host", "value": "sailingschool.rycrentals.com" }], "destination": "https://sailingcertification.rycrentals.com/:path", "permanent": true }
   ],
   "headers": [
     { "source": "/h/(.*)", "headers": [{ "key": "cache-control", "value": "public, max-age=31536000, immutable" }] },

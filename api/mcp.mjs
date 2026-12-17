@@ -17,7 +17,7 @@
 // (data/theory) and the figure generator (docs/design/figures.js) are bundled with the function (vercel.json
 // includeFiles) and read once per instance; a level without a bank file and a topic without an article are left out,
 // so articles appear here as they are written. Add the server to an assistant as a remote MCP server (custom
-// connector) with the URL SITE/api/mcp (miniapp/site.mjs): https://sailingschool.rycrentals.com/api/mcp.
+// connector) with the URL SITE/api/mcp (miniapp/site.mjs): https://sailingcertification.rycrentals.com/api/mcp.
 
 import { readFile } from 'node:fs/promises';
 import { SITE, PAUSED } from '../miniapp/site.mjs';
