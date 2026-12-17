@@ -18,7 +18,8 @@
     { "source": "/api/regatta-notify", "destination": "https://www.sailupdown.com/api/regatta-notify" }
   ],
   "redirects": [
-    { "source": "/regatta", "destination": "https://www.sailupdown.com/", "permanent": true }
+    { "source": "/regatta", "destination": "https://www.sailupdown.com/", "permanent": true },
+    { "source": "/:path((?!api/).*)", "has": [{ "type": "host", "value": "iyt.rycrentals.com" }], "destination": "https://sailingschool.rycrentals.com/:path", "permanent": true }
   ],
   "headers": [
     { "source": "/h/(.*)", "headers": [{ "key": "cache-control", "value": "public, max-age=31536000, immutable" }] },
